@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-header">
+    <h2>SCHOOL GALLERY</h2>
+    <p>Photos from our school</p>
+  </div>
+
+  {% if photos %}
+    <div class="grid-3">
+      {% for photo in photos %}
+        <div class="card" style="padding: 10px; text-align: center;">
+          <img
+            src="{{ url_for('static', filename=photo) }}"
+            alt="{{ photo.split('/')[-1] }}"
+            style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px;"
+          />
+          <p style="margin-top: 8px; font-size: 0.85rem; color: var(--muted);">{{ photo.split('/')[-1] }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card" style="text-align: center; padding: 60px 20px; color: var(--muted);">
+      <h3>NO GALLERY IMAGES FOUND</h3>
+    </div>
+  {% endif %}
+{% endblock %}

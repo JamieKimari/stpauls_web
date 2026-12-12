@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ school.name }}</title>
+  <style>
+    :root {
+      --blue: #174a7e;
+      --dark-blue: #0e3559;
+      --light-blue: #d9eaf7;
+      --bg: #f4f7fb;
+      --white: #ffffff;
+      --text: #333333;
+      --muted: #666666;
+      --gold: #ffd700;
+      --border: #d5dce5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--blue);
+      color: var(--white);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .logo-box {
+      width: 110px;
+      height: 110px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .header-text h1 {
+      font-size: 1.75rem;
+      letter-spacing: 0.4px;
+    }
+
+    .header-text .motto {
+      margin-top: 6px;
+      font-size: 1.15rem;
+      font-style: italic;
+      font-weight: bold;
+      color: var(--gold);
+    }
+
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--blue);
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 15px 14px;
+      display: inline-block;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: var(--light-blue);
+      color: var(--dark-blue);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .page-header h2 {
+      font-size: 1.85rem;
+      color: var(--blue);
+    }
+
+    .page-header p {
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--blue);
+      color: var(--white);
+      text-decoration: none;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 20px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--dark-blue); }
+
+    .flash {
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+
+    .flash.success { background: #e6f4ea; color: #137333; border: 1px solid #b7e1cd; }
+    .flash.error { background: #fce8e6; color: #c5221f; border: 1px solid #f6aea9; }
+
+    footer {
+      background: var(--blue);
+      color: var(--white);
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-box">
+      {% if has_logo %}
+        <img src="{{ url_for('static', filename='school_logo.png') }}" alt="{{ school.name }} Logo" />
+      {% else %}
+        <span>SCHOOL<br />LOGO</span>
+      {% endif %}
+    </div>
+    <div class="header-text">
+      <h1>WELCOME TO: {{ school.name|upper }}</h1>
+      <div class="motto" style="text-align: center;">MOTTO: {{ school.motto }}</div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="{{ url_for('home') }}" class="{{ 'active' if active == 'home' else '' }}">HOME</a>
+    <a href="{{ url_for('about') }}" class="{{ 'active' if active == 'about' else '' }}">ABOUT</a>
+    <a href="{{ url_for('academics') }}" class="{{ 'active' if active == 'academics' else '' }}">ACADEMICS</a>
+    <a href="{{ url_for('admissions') }}" class="{{ 'active' if active == 'admissions' else '' }}">ADMISSIONS</a>
+    <a href="{{ url_for('student_life') }}" class="{{ 'active' if active == 'student_life' else '' }}">STUDENT LIFE</a>
+    <a href="{{ url_for('news') }}" class="{{ 'active' if active == 'news' else '' }}">NEWS &amp; EVENTS</a>
+    <a href="{{ url_for('gallery') }}" class="{{ 'active' if active == 'gallery' else '' }}">GALLERY</a>
+    <a href="{{ url_for('contact') }}" class="{{ 'active' if active == 'contact' else '' }}">CONTACT</a>
+    <a href="{{ url_for('school_info') }}" class="{{ 'active' if active == 'school_info' else '' }}">SCHOOL INFO</a>
+  </nav>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    &copy; 2026 {{ school.name }} | {{ school.motto }}
+  </footer>
+</body>
+</html>

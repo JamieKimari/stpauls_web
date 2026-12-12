@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-header">
+    <h2>ADMISSIONS</h2>
+    <p>Information for students and parents</p>
+  </div>
+
+  <div class="card" style="line-height: 1.65;">
+    <h3 style="color: var(--blue); margin-bottom: 10px;">ADMISSION INFORMATION</h3>
+    <p>
+      Parents and guardians interested in joining {{ school.name }} can contact the
+      school administration for current admission requirements and available places.
+    </p>
+
+    <h3 style="color: var(--blue); margin: 20px 0 10px;">GENERAL ADMISSION PROCESS</h3>
+    <ol style="padding-left: 22px;">
+      {% for step in steps %}
+        <li style="margin-bottom: 6px;">{{ step }}</li>
+      {% endfor %}
+    </ol>
+
+    <div style="margin-top: 22px;">
+      <a href="{{ url_for('contact') }}" class="btn">CONTACT SCHOOL</a>
+    </div>
+  </div>
+{% endblock %}

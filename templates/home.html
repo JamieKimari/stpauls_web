@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card" style="text-align: center; margin-bottom: 24px;">
+    {% if slides %}
+      <img
+        id="slide-img"
+        src="{{ url_for('static', filename=slides[0]) }}"
+        alt="School Slideshow Photo"
+        style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 4px; background: #222;"
+      />
+      <p id="slide-caption" style="margin-top: 10px; font-weight: bold; color: var(--blue);">
+        {{ slides[0].split('/')[-1] }}
+      </p>
+      <div style="margin-top: 12px; display: flex; justify-content: center; gap: 12px;">
+        <button type="button" class="btn" onclick="prevSlide()">&#9664; PREVIOUS</button>
+        <button type="button" class="btn" onclick="nextSlide()">NEXT &#9654;</button>
+      </div>
+      <script>
+        const slidePaths = [
+          {% for s in slides %}"{{ url_for('static', filename=s) }}"{% if not loop.last %}, {% endif %}{% endfor %}
+        ];
+        const slideNames = [
+          {% for s in slides %}"{{ s.split('/')[-1] }}"{% if not loop.last %}, {% endif %}{% endfor %}
+        ];
+        let slideIdx = 0;
+
+        function renderSlide() {
+          document.getElementById("slide-img").src = slidePaths[slideIdx];
+          document.getElementById("slide-caption").textContent = slideNames[slideIdx];
+        }
+        function nextSlide() {
+          slideIdx = (slideIdx + 1) % slidePaths.length;
+          renderSlide();
+        }
+        function prevSlide() {
+          slideIdx = (slideIdx - 1 + slidePaths.length) % slidePaths.length;
+          renderSlide();
+        }
+      </script>
+    {% else %}
+      <div style="padding: 60px 20px; background: #222; color: #fff; border-radius: 4px;">
+        <h3>NO SCHOOL PHOTOS FOUND</h3>
+        <p style="margin-top: 8px; color: #ddd;">
+          Place school photographs inside <code>static/slideshow/</code> to display them here.
+        </p>
+      </div>
+    {% endif %}
+  </div>
+
+  <div style="text-align: center; margin-bottom: 24px;">
+    <h2 style="color: var(--blue); font-size: 1.65rem;">{{ school.tagline }}</h2>
+    <p style="margin: 10px auto 0; max-width: 820px; line-height: 1.6;">{{ school.description }}</p>
+  </div>
+
+  <div class="grid-4">
+    {% for heading, desc, link in features %}
+      <div class="card" style="text-align: center;">
+        <h3 style="color: var(--blue); margin-bottom: 10px;">{{ heading }}</h3>
+        <p style="color: #555; font-size: 0.92rem; margin-bottom: 14px;">{{ desc }}</p>
+        <a href="{{ link }}" class="btn">EXPLORE</a>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

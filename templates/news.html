@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-header">
+    <h2>NEWS &amp; EVENTS</h2>
+    <p>School activities and important announcements</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    {% for heading, desc in events %}
+      <div class="card">
+        <h3 style="color: var(--blue); margin-bottom: 6px;">{{ heading }}</h3>
+        <p>{{ desc }}</p>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

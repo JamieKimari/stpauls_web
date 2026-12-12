@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-header">
+    <h2>ABOUT OUR SCHOOL</h2>
+    <p>Learn more about {{ school.name }}</p>
+  </div>
+
+  <div class="card" style="text-align: center; line-height: 1.7; margin-bottom: 22px;">
+    <p>
+      {{ school.name }} is committed to providing an environment that supports academic
+      development, discipline, character formation and leadership.
+    </p>
+    <p style="margin-top: 12px;">
+      Our aim is to prepare students for future opportunities by encouraging hard work,
+      responsibility, teamwork and respect.
+    </p>
+    <p style="margin-top: 16px; font-weight: bold; color: var(--blue);">
+      MOTTO: {{ school.motto }}
+    </p>
+  </div>
+
+  <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+    <div class="card" style="text-align: center;">
+      <h3 style="color: var(--blue); margin-bottom: 10px;">OUR VISION</h3>
+      <p style="line-height: 1.55;">{{ school.vision }}</p>
+    </div>
+    <div class="card" style="text-align: center;">
+      <h3 style="color: var(--blue); margin-bottom: 10px;">OUR MISSION</h3>
+      <p style="line-height: 1.55;">{{ school.mission }}</p>
+    </div>
+  </div>
+{% endblock %}

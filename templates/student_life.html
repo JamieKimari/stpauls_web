@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="page-header">
+    <h2>STUDENT LIFE</h2>
+    <p>Activities that support student development</p>
+  </div>
+
+  <div class="grid-3">
+    {% for heading, desc in activities %}
+      <div class="card" style="text-align: center;">
+        <h3 style="color: var(--blue); margin-bottom: 10px;">{{ heading }}</h3>
+        <p style="font-size: 0.92rem; line-height: 1.5;">{{ desc }}</p>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
