@@ -16,26 +16,60 @@
         <button type="button" class="btn" onclick="nextSlide()">NEXT &#9654;</button>
       </div>
       <script>
-        const slidePaths = [
-          {% for s in slides %}"{{ url_for('static', filename=s) }}"{% if not loop.last %}, {% endif %}{% endfor %}
-        ];
-        const slideNames = [
-          {% for s in slides %}"{{ s.split('/')[-1] }}"{% if not loop.last %}, {% endif %}{% endfor %}
-        ];
-        let slideIdx = 0;
+        (function () {
+          const slides = {{ slides | tojson }};
+          const staticBase = {{ url_for('static', filename='') | tojson }};
+          const slidePaths = slides.map((s) => staticBase + s);
+          const slideNames = slides.map((s) => s.split("/").pop());
+          const intervalMs = 4000;
+          let slideIdx = 0;
+          let timerId = null;
 
-        function renderSlide() {
-          document.getElementById("slide-img").src = slidePaths[slideIdx];
-          document.getElementById("slide-caption").textContent = slideNames[slideIdx];
-        }
-        function nextSlide() {
-          slideIdx = (slideIdx + 1) % slidePaths.length;
-          renderSlide();
-        }
-        function prevSlide() {
-          slideIdx = (slideIdx - 1 + slidePaths.length) % slidePaths.length;
-          renderSlide();
-        }
+          function renderSlide() {
+            if (!slidePaths.length) return;
+            document.getElementById("slide-img").src = slidePaths[slideIdx];
+            document.getElementById("slide-caption").textContent = slideNames[slideIdx];
+          }
+
+          function startAutoAdvance() {
+            stopAutoAdvance();
+            if (slidePaths.length > 1) {
+              timerId = setInterval(() => {
+                slideIdx = (slideIdx + 1) % slidePaths.length;
+                renderSlide();
+              }, intervalMs);
+            }
+          }
+
+          function stopAutoAdvance() {
+            if (timerId !== null) {
+              clearInterval(timerId);
+              timerId = null;
+            }
+          }
+
+          window.nextSlide = function () {
+            if (!slidePaths.length) return;
+            slideIdx = (slideIdx + 1) % slidePaths.length;
+            renderSlide();
+            startAutoAdvance();
+          };
+
+          window.prevSlide = function () {
+            if (!slidePaths.length) return;
+            slideIdx = (slideIdx - 1 + slidePaths.length) % slidePaths.length;
+            renderSlide();
+            startAutoAdvance();
+          };
+
+          const card = document.getElementById("slide-img").closest(".card");
+          if (card) {
+            card.addEventListener("mouseenter", stopAutoAdvance);
+            card.addEventListener("mouseleave", startAutoAdvance);
+          }
+
+          startAutoAdvance();
+        })();
       </script>
     {% else %}
       <div style="padding: 60px 20px; background: #222; color: #fff; border-radius: 4px;">
