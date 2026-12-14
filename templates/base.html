@@ -9,6 +9,10 @@
 
   <title>{{ school.name }}</title>
 
+  <!-- FONT AWESOME SOCIAL MEDIA ICONS -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
   <style>
     :root {
       --blue: #174a7e;
@@ -243,9 +247,48 @@
       background: var(--blue);
       color: white;
       text-align: center;
-      padding: 14px 20px;
+      padding: 18px 20px;
       font-size: 0.85rem;
       width: 100%;
+    }
+
+    /* SOCIAL MEDIA LINKS */
+
+    .social-title {
+      margin-bottom: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 14px;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 27px;
+      text-decoration: none;
+      transition: color 0.3s ease, transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .social-links a:hover {
+      color: var(--gold);
+      transform: scale(1.2);
+    }
+
+    .social-links a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    .copyright {
+      line-height: 1.6;
     }
 
     /* PORTRAIT MOBILE PHONES */
@@ -314,6 +357,28 @@
       .grid-4 {
         grid-template-columns: minmax(0, 1fr);
       }
+
+      /* MOBILE SOCIAL MEDIA ICONS */
+
+      footer {
+        padding: 18px 10px;
+      }
+
+      .social-links {
+        gap: 28px;
+      }
+
+      .social-links a {
+        font-size: 25px;
+      }
+
+      .social-title {
+        font-size: 0.82rem;
+      }
+
+      .copyright {
+        font-size: 0.78rem;
+      }
     }
 
     /* SMALL SCREENS IN LANDSCAPE */
@@ -377,6 +442,7 @@
   <!-- NAVIGATION -->
 
   <nav>
+
     <a href="{{ url_for('home') }}" class="{{ 'active' if active == 'home' else '' }}">HOME</a>
 
     <a href="{{ url_for('about') }}" class="{{ 'active' if active == 'about' else '' }}">ABOUT</a>
@@ -394,6 +460,7 @@
     <a href="{{ url_for('contact') }}" class="{{ 'active' if active == 'contact' else '' }}">CONTACT</a>
 
     <a href="{{ url_for('school_info') }}" class="{{ 'active' if active == 'school_info' else '' }}">SCHOOL INFO</a>
+
   </nav>
 
   <!-- MAIN CONTENT -->
@@ -412,10 +479,47 @@
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER WITH SOCIAL MEDIA LINKS -->
 
   <footer>
-    &copy; 2026 {{ school.name }} | {{ school.motto }}
+
+    <div class="social-title">
+      CONNECT WITH US
+    </div>
+
+    <div class="social-links">
+
+      <!-- FACEBOOK -->
+      <a href="https://www.facebook.com/profile.php?id=61584825161180"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Visit our Facebook page"
+         title="Facebook">
+
+        <i class="fa-brands fa-facebook-f"></i>
+
+      </a>
+
+     <!-- TIKTOK -->
+     <a href="https://vm.tiktok.com/ZS9aNaKU2SAdp-JeAPu/"
+   	target="_blank"
+   	rel="noopener noreferrer"
+        aria-label="Visit our TikTok page"
+   	title="TikTok">
+
+    	<i class="fa-brands fa-tiktok"></i>
+
+</a>
+      </a>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+
+    <div class="copyright">
+      &copy; 2026 {{ school.name }} | {{ school.motto }}
+    </div>
+
   </footer>
 
 </body>
