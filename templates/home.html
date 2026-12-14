@@ -1,20 +1,21 @@
-
+```html
 {% extends "base.html" %}
 {% block content %}
 
-<!-- SCHOOL PHOTO SLIDESHOW -->
+<!-- RESPONSIVE SCHOOL PHOTO SLIDESHOW -->
 <div class="card" style="text-align: center; margin-bottom: 24px; overflow: hidden;">
 
     {% if slides %}
 
-    <!-- SLIDESHOW IMAGE CONTAINER -->
-    <div style="
+    <!-- SLIDESHOW CONTAINER -->
+    <div id="slideshow-container" style="
         width: 100%;
-        height: 400px;
+        height: clamp(220px, 45vw, 400px);
         position: relative;
         overflow: hidden;
         background: #222;
         border-radius: 4px;
+        isolation: isolate;
     ">
 
         <img
@@ -22,13 +23,14 @@
             src="{{ url_for('static', filename=slides[0]) }}"
             alt="School Slideshow Photo"
             style="
+                display: block;
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
                 position: absolute;
-                top: 0;
-                left: 0;
+                inset: 0;
                 transform: translateX(0);
+                will-change: transform;
             "
         />
 
@@ -39,6 +41,7 @@
         margin-top: 10px;
         font-weight: bold;
         color: var(--blue);
+        overflow-wrap: anywhere;
     ">
         {{ slides[0].split('/')[-1] }}
     </p>
@@ -49,6 +52,7 @@
         display: flex;
         justify-content: center;
         gap: 12px;
+        flex-wrap: wrap;
     ">
 
         <button type="button" class="btn" onclick="prevSlide()">
@@ -66,13 +70,13 @@
 
         const slidePaths = [
             {% for s in slides %}
-                "{{ url_for('static', filename=s) }}"{% if not loop.last %}, {% endif %}
+                {{ url_for('static', filename=s)|tojson }}{% if not loop.last %}, {% endif %}
             {% endfor %}
         ];
 
         const slideNames = [
             {% for s in slides %}
-                "{{ s.split('/')[-1] }}"{% if not loop.last %}, {% endif %}
+                {{ s.split('/')[-1]|tojson }}{% if not loop.last %}, {% endif %}
             {% endfor %}
         ];
 
@@ -82,18 +86,19 @@
 
         const slideImg = document.getElementById("slide-img");
         const slideCaption = document.getElementById("slide-caption");
+        const slideContainer = document.getElementById("slideshow-container");
 
-        // SLIDE TRANSITION SETTINGS
+        // TIMING SETTINGS
         const slideDuration = 5000;
-        const transitionDuration = 1000;
+        const transitionDuration = 800;
 
-        // PRELOAD PHOTOGRAPHS
+        // PRELOAD IMAGES
         slidePaths.forEach(function(path) {
             const img = new Image();
             img.src = path;
         });
 
-        // DISPLAY NEXT OR PREVIOUS IMAGE
+        // CHANGE SLIDE
         function changeSlide(direction) {
 
             if (slidePaths.length <= 1 || isAnimating) return;
@@ -105,31 +110,32 @@
             const nextIndex =
                 (slideIdx + direction + slidePaths.length) % slidePaths.length;
 
-            // CREATE THE INCOMING IMAGE
             const incomingImg = document.createElement("img");
 
             incomingImg.src = slidePaths[nextIndex];
             incomingImg.alt = "School Slideshow Photo";
 
             incomingImg.style.cssText = `
+                display: block;
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
                 position: absolute;
-                top: 0;
-                left: 0;
+                inset: 0;
+                z-index: 2;
                 transform: translateX(${direction > 0 ? "100%" : "-100%"});
                 transition: transform ${transitionDuration}ms ease-in-out;
+                will-change: transform;
             `;
 
-            const container = slideImg.parentElement;
+            slideImg.style.zIndex = "1";
 
-            container.appendChild(incomingImg);
+            slideContainer.appendChild(incomingImg);
 
-            // FORCE BROWSER TO APPLY INITIAL POSITION
+            // FORCE INITIAL POSITION
             incomingImg.offsetWidth;
 
-            // MOVE CURRENT IMAGE OUT AND INCOMING IMAGE INTO VIEW
+            // SLIDE BOTH IMAGES
             slideImg.style.transition =
                 `transform ${transitionDuration}ms ease-in-out`;
 
@@ -138,38 +144,35 @@
 
             incomingImg.style.transform = "translateX(0)";
 
-            // COMPLETE TRANSITION
+            // FINISH TRANSITION
             setTimeout(function() {
 
                 slideIdx = nextIndex;
 
-                // UPDATE MAIN IMAGE
                 slideImg.src = slidePaths[slideIdx];
 
                 slideImg.style.transition = "none";
                 slideImg.style.transform = "translateX(0)";
+                slideImg.style.zIndex = "1";
 
-                // REMOVE TEMPORARY IMAGE
                 incomingImg.remove();
 
-                // UPDATE CAPTION
                 slideCaption.textContent = slideNames[slideIdx];
 
                 isAnimating = false;
 
-                // RESTART AUTOMATIC SLIDESHOW
                 startSlideshow();
 
-            }, transitionDuration);
+            }, transitionDuration + 50);
 
         }
 
-        // NEXT IMAGE
+        // NEXT
         function nextSlide() {
             changeSlide(1);
         }
 
-        // PREVIOUS IMAGE
+        // PREVIOUS
         function prevSlide() {
             changeSlide(-1);
         }
@@ -183,7 +186,9 @@
 
                 slideTimer = setInterval(function() {
 
-                    nextSlide();
+                    if (!isAnimating) {
+                        nextSlide();
+                    }
 
                 }, slideDuration);
 
@@ -191,7 +196,7 @@
 
         }
 
-        // START SLIDESHOW AUTOMATICALLY
+        // START
         startSlideshow();
 
     </script>
@@ -275,3 +280,4 @@
 </div>
 
 {% endblock %}
+```
