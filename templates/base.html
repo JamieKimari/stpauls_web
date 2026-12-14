@@ -1,9 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="format-detection" content="telephone=no, address=no, email=no" />
+
   <title>{{ school.name }}</title>
+
   <style>
     :root {
       --blue: #174a7e;
@@ -17,24 +22,38 @@
       --border: #d5dce5;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      width: 100%;
+      overflow-x: hidden;
+    }
 
     body {
       font-family: Arial, Helvetica, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      width: 100%;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
+
+    /* HEADER */
 
     header {
       background: var(--blue);
-      color: var(--white);
+      color: white;
       padding: 16px 28px;
       display: flex;
       align-items: center;
       gap: 22px;
+      width: 100%;
     }
 
     .logo-box {
@@ -54,9 +73,16 @@
       object-fit: contain;
     }
 
+    .header-text {
+      text-align: center;
+      flex: 1;
+      min-width: 0;
+    }
+
     .header-text h1 {
       font-size: 1.75rem;
       letter-spacing: 0.4px;
+      overflow-wrap: anywhere;
     }
 
     .header-text .motto {
@@ -67,13 +93,43 @@
       color: var(--gold);
     }
 
+    /* HEADER CONTACT DETAILS */
+
+    .header-contact {
+      line-height: 1.7;
+      color: white !important;
+      -webkit-text-fill-color: white !important;
+    }
+
+    .header-contact,
+    .header-contact *,
+    .header-contact a,
+    .header-contact a:link,
+    .header-contact a:visited,
+    .header-contact a:hover,
+    .header-contact a:active {
+      color: white !important;
+      -webkit-text-fill-color: white !important;
+      text-decoration: none !important;
+      border-bottom: none !important;
+      font-style: normal !important;
+    }
+
+    .header-contact a {
+      pointer-events: none !important;
+    }
+
+    /* NAVIGATION */
+
     nav {
       background: var(--white);
       border-bottom: 1px solid var(--border);
       padding: 0 24px;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 4px;
+      width: 100%;
     }
 
     nav a {
@@ -91,12 +147,15 @@
       color: var(--dark-blue);
     }
 
+    /* MAIN CONTENT */
+
     main {
       flex: 1;
       max-width: 1120px;
       width: 100%;
       margin: 0 auto;
       padding: 28px 20px 44px;
+      min-width: 0;
     }
 
     .page-header {
@@ -119,6 +178,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 24px;
+      max-width: 100%;
     }
 
     .grid-3 {
@@ -133,10 +193,16 @@
       gap: 16px;
     }
 
+    img {
+      max-width: 100%;
+    }
+
+    /* BUTTONS */
+
     .btn {
       display: inline-block;
       background: var(--blue);
-      color: var(--white);
+      color: white;
       text-decoration: none;
       border: none;
       border-radius: 4px;
@@ -146,7 +212,11 @@
       cursor: pointer;
     }
 
-    .btn:hover { background: var(--dark-blue); }
+    .btn:hover {
+      background: var(--dark-blue);
+    }
+
+    /* FLASH MESSAGES */
 
     .flash {
       padding: 12px 16px;
@@ -155,52 +225,181 @@
       font-weight: bold;
     }
 
-    .flash.success { background: #e6f4ea; color: #137333; border: 1px solid #b7e1cd; }
-    .flash.error { background: #fce8e6; color: #c5221f; border: 1px solid #f6aea9; }
+    .flash.success {
+      background: #e6f4ea;
+      color: #137333;
+      border: 1px solid #b7e1cd;
+    }
+
+    .flash.error {
+      background: #fce8e6;
+      color: #c5221f;
+      border: 1px solid #f6aea9;
+    }
+
+    /* FOOTER */
 
     footer {
       background: var(--blue);
-      color: var(--white);
+      color: white;
       text-align: center;
       padding: 14px 20px;
       font-size: 0.85rem;
+      width: 100%;
     }
+
+    /* PORTRAIT MOBILE PHONES */
+
+    @media screen and (max-width: 600px) {
+
+      header {
+        padding: 12px 8px;
+        gap: 8px;
+      }
+
+      .logo-box {
+        width: 65px;
+        height: 65px;
+      }
+
+      .header-text h1 {
+        font-size: 1rem;
+        letter-spacing: 0;
+      }
+
+      .header-contact {
+        font-size: 0.78rem;
+      }
+
+      .header-text .motto {
+        font-size: 0.82rem;
+      }
+
+      /* TWO-COLUMN MOBILE MENU */
+
+      nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px;
+        padding: 5px;
+        width: 100%;
+      }
+
+      nav a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 12px 3px;
+        font-size: 0.72rem;
+        min-height: 42px;
+        white-space: normal;
+        overflow-wrap: break-word;
+        border-radius: 3px;
+      }
+
+      main {
+        padding: 18px 10px 30px;
+      }
+
+      .page-header h2 {
+        font-size: 1.4rem;
+      }
+
+      .card {
+        padding: 14px;
+      }
+
+      .grid-3,
+      .grid-4 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* SMALL SCREENS IN LANDSCAPE */
+
+    @media screen and (max-width: 900px) and (orientation: landscape) {
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav a {
+        padding: 10px 9px;
+        font-size: 0.75rem;
+      }
+    }
+
   </style>
 </head>
+
 <body>
+
+  <!-- HEADER -->
+
   <header>
+
     <div class="logo-box">
       {% if has_logo %}
-        <img src="{{ url_for('static', filename='school_logo.png') }}" alt="{{ school.name }} Logo" />
+        <img
+          src="{{ url_for('static', filename='school_logo.png') }}"
+          alt="{{ school.name }} Logo"
+        />
       {% else %}
         <span>SCHOOL<br />LOGO</span>
       {% endif %}
     </div>
-    <div style="text-align: center; width: 100%;">
-    <h1>{{ school.name|upper }}</h1>
-    <div style="color: white !important; line-height: 1.5;">
-    <span style="color: white !important;">
-        P.O. BOX 73-10200, MURANG'A
-    </span>
+
+    <div class="header-text">
+
+      <h1>{{ school.name|upper }}</h1>
+
+      <div class="header-contact">
+        <div>
+          <span>P.O. BOX 73-10200, MURANG'A</span>
+        </div>
+
+        <div>
+          <span>0722321513 / 072111&#8203;8572</span>
+        </div>
+      </div>
+
+      <div class="motto">
+        MOTTO: {{ school.motto }}
+      </div>
+
     </div>
-    <div style="color: white; line-height: 1.5;">0722321513 / 0721118572</div>
-    <div class="motto" style="color: #ffd700; line-height: 1.5;">MOTTO: {{ school.motto }}</div>
-    </div>
+
   </header>
+
+  <!-- NAVIGATION -->
 
   <nav>
     <a href="{{ url_for('home') }}" class="{{ 'active' if active == 'home' else '' }}">HOME</a>
+
     <a href="{{ url_for('about') }}" class="{{ 'active' if active == 'about' else '' }}">ABOUT</a>
+
     <a href="{{ url_for('academics') }}" class="{{ 'active' if active == 'academics' else '' }}">ACADEMICS</a>
+
     <a href="{{ url_for('admissions') }}" class="{{ 'active' if active == 'admissions' else '' }}">ADMISSIONS</a>
+
     <a href="{{ url_for('student_life') }}" class="{{ 'active' if active == 'student_life' else '' }}">STUDENT LIFE</a>
+
     <a href="{{ url_for('news') }}" class="{{ 'active' if active == 'news' else '' }}">NEWS &amp; EVENTS</a>
+
     <a href="{{ url_for('gallery') }}" class="{{ 'active' if active == 'gallery' else '' }}">GALLERY</a>
+
     <a href="{{ url_for('contact') }}" class="{{ 'active' if active == 'contact' else '' }}">CONTACT</a>
+
     <a href="{{ url_for('school_info') }}" class="{{ 'active' if active == 'school_info' else '' }}">SCHOOL INFO</a>
   </nav>
 
+  <!-- MAIN CONTENT -->
+
   <main>
+
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}
@@ -210,10 +409,14 @@
     {% endwith %}
 
     {% block content %}{% endblock %}
+
   </main>
+
+  <!-- FOOTER -->
 
   <footer>
     &copy; 2026 {{ school.name }} | {{ school.motto }}
   </footer>
+
 </body>
 </html>
