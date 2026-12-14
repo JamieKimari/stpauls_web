@@ -1,72 +1,36 @@
-
 {% extends "base.html" %}
 {% block content %}
 
-<!-- ACADEMICS HEADING -->
-
-<div class="page-header">
-    <h2>ACADEMICS</h2>
-    <p>Academic programmes and learning at our school</p>
-</div>
-
-
-<!-- EXISTING ACADEMIC SUBJECTS: MATHEMATICS, ICT, ETC. -->
-
-<div class="grid-3">
-
-    {% for heading, desc in subjects %}
-
-        <div class="card" style="text-align: center;">
-
-            <h3 style="color: var(--blue); margin-bottom: 10px;">
-                {{ heading }}
-            </h3>
-
-            <p style="font-size: 0.92rem; line-height: 1.5;">
-                {{ desc }}
-            </p>
-
-        </div>
-
-    {% endfor %}
-
-</div>
-
-
 <!-- CBE PATHWAYS -->
 
-<div style="margin-top: 40px;">
+<div>
 
     <div class="page-header">
         <h2>CBE PATHWAYS</h2>
         <p>Senior School Pathways, Tracks and Subjects</p>
     </div>
 
-    <div class="grid-3">
+    <!-- 3 PATHWAYS IN 3 BOXES -->
+    <div class="grid-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
 
         <!-- STEM -->
 
         <div class="card">
 
-            <h3 style="color: var(--blue); margin-bottom: 15px;">
+            <h3 style="color: var(--blue); margin-bottom: 12px;">
                 <strong>1. STEM</strong>
             </h3>
 
-            <p style="line-height: 1.8;">
-                <strong>a. Pure Sciences</strong><br>
-                Biology, Chemistry, Physics, General Science,
-                Mathematics.
+            <p style="line-height: 1.5; font-size: 0.92rem;">
+                <strong>a. Pure Sciences:</strong> Biology, Chemistry, Physics, General Science, Mathematics.
             </p>
 
-            <p style="line-height: 1.8; margin-top: 12px;">
-                <strong>b. Applied Sciences</strong><br>
-                Agriculture, Computer Studies, Home Science.
+            <p style="line-height: 1.5; font-size: 0.92rem; margin-top: 8px;">
+                <strong>b. Applied Sciences:</strong> Agriculture, Computer Studies, Home Science.
             </p>
 
-            <p style="line-height: 1.8; margin-top: 12px;">
-                <strong>c. Technical Studies</strong><br>
-                Electricity, Building &amp; Construction,
-                Metalwork, Power Mechanics, Woodwork.
+            <p style="line-height: 1.5; font-size: 0.92rem; margin-top: 8px;">
+                <strong>c. Technical Studies:</strong> Electricity, Building &amp; Construction, Metalwork, Power Mechanics, Woodwork.
             </p>
 
         </div>
@@ -76,21 +40,16 @@
 
         <div class="card">
 
-            <h3 style="color: var(--blue); margin-bottom: 15px;">
+            <h3 style="color: var(--blue); margin-bottom: 12px;">
                 <strong>2. SOCIAL SCIENCES</strong>
             </h3>
 
-            <p style="line-height: 1.8;">
-                <strong>a. Languages &amp; Literature</strong><br>
-                Literature in English, Fasihi ya Kiswahili,
-                Sign Language, Mandarin Chinese.
+            <p style="line-height: 1.5; font-size: 0.92rem;">
+                <strong>a. Languages &amp; Literature:</strong> Literature in English, Fasihi ya Kiswahili, Sign Language, Mandarin Chinese.
             </p>
 
-            <p style="line-height: 1.8; margin-top: 12px;">
-                <strong>b. Humanities &amp; Business Studies</strong><br>
-                Christian Religious Education (CRE),
-                Business Studies, History and Citizenship,
-                Geography.
+            <p style="line-height: 1.5; font-size: 0.92rem; margin-top: 8px;">
+                <strong>b. Humanities &amp; Business Studies:</strong> Christian Religious Education (CRE), Business Studies, History and Citizenship, Geography.
             </p>
 
         </div>
@@ -100,19 +59,89 @@
 
         <div class="card">
 
-            <h3 style="color: var(--blue); margin-bottom: 15px;">
+            <h3 style="color: var(--blue); margin-bottom: 12px;">
                 <strong>3. ARTS &amp; SPORTS SCIENCE</strong>
             </h3>
 
-            <p style="line-height: 1.8;">
+            <p style="line-height: 1.5; font-size: 0.92rem;">
                 <strong>a. Sports Science</strong>
             </p>
 
-            <p style="line-height: 1.8; margin-top: 12px;">
+            <p style="line-height: 1.5; font-size: 0.92rem; margin-top: 8px;">
                 <strong>b. Arts</strong>
             </p>
 
         </div>
+
+    </div>
+
+
+    <!-- COMPULSORY CORE SUBJECTS & SUPPORT SUBJECTS -->
+
+    <div class="card" style="margin-top: 20px;">
+
+        <h3 style="color: var(--blue); margin-bottom: 12px;">
+            <strong>COMPULSORY CORE SUBJECTS</strong>
+        </h3>
+
+        <p style="line-height: 1.6; font-size: 0.94rem;">
+            <strong>1. English</strong> &nbsp;|&nbsp;
+            <strong>2. Kiswahili</strong> (or Kenyan Sign Language for learners with hearing impairments) &nbsp;|&nbsp;
+            <strong>4. Community Service Learning (CSL)</strong>
+        </p>
+
+        <p style="line-height: 1.6; font-size: 0.94rem; margin-top: 8px;">
+            <strong>3. Mathematics:</strong>
+            &bull; <strong>Core Mathematics:</strong> Compulsory for learners in the STEM pathway.
+            &bull; <strong>Essential Mathematics:</strong> Taken by learners in Social Sciences or Arts &amp; Sports Science (though eligible learners may opt for Core Mathematics).
+        </p>
+
+        <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+
+        <h3 style="color: var(--blue); margin-bottom: 8px;">
+            <strong>SUPPORT SUBJECTS (mandatory non-examinable Support Subjects)</strong>
+        </h3>
+
+        <p style="line-height: 1.6; font-size: 0.94rem;">
+            <strong>1. Information Communication Technology (ICT)</strong> &nbsp;|&nbsp;
+            <strong>2. Physical Education (PE)</strong> &nbsp;|&nbsp;
+            <strong>3. Pastoral / Religious Programme Instruction (PPI)</strong>
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ACADEMICS (8-4-4) HEADING -->
+
+<div style="margin-top: 40px;">
+
+    <div class="page-header">
+        <h2>ACADEMICS (8-4-4)</h2>
+        <p>Academic programmes and learning at our school</p>
+    </div>
+
+
+    <!-- EXISTING ACADEMIC SUBJECTS: MATHEMATICS, ICT, ETC. -->
+
+    <div class="grid-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+
+        {% for heading, desc in subjects %}
+
+            <div class="card" style="text-align: center;">
+
+                <h3 style="color: var(--blue); margin-bottom: 10px;">
+                    {{ heading }}
+                </h3>
+
+                <p style="font-size: 0.92rem; line-height: 1.5;">
+                    {{ desc }}
+                </p>
+
+            </div>
+
+        {% endfor %}
 
     </div>
 
