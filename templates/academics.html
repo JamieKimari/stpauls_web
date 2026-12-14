@@ -1,16 +1,121 @@
+
 {% extends "base.html" %}
 {% block content %}
-  <div class="page-header">
+
+<!-- ACADEMICS HEADING -->
+
+<div class="page-header">
     <h2>ACADEMICS</h2>
     <p>Academic programmes and learning at our school</p>
-  </div>
+</div>
 
-  <div class="grid-3">
+
+<!-- EXISTING ACADEMIC SUBJECTS: MATHEMATICS, ICT, ETC. -->
+
+<div class="grid-3">
+
     {% for heading, desc in subjects %}
-      <div class="card" style="text-align: center;">
-        <h3 style="color: var(--blue); margin-bottom: 10px;">{{ heading }}</h3>
-        <p style="font-size: 0.92rem; line-height: 1.5;">{{ desc }}</p>
-      </div>
+
+        <div class="card" style="text-align: center;">
+
+            <h3 style="color: var(--blue); margin-bottom: 10px;">
+                {{ heading }}
+            </h3>
+
+            <p style="font-size: 0.92rem; line-height: 1.5;">
+                {{ desc }}
+            </p>
+
+        </div>
+
     {% endfor %}
-  </div>
+
+</div>
+
+
+<!-- CBE PATHWAYS -->
+
+<div style="margin-top: 40px;">
+
+    <div class="page-header">
+        <h2>CBE PATHWAYS</h2>
+        <p>Senior School Pathways, Tracks and Subjects</p>
+    </div>
+
+    <div class="grid-3">
+
+        <!-- STEM -->
+
+        <div class="card">
+
+            <h3 style="color: var(--blue); margin-bottom: 15px;">
+                <strong>1. STEM</strong>
+            </h3>
+
+            <p style="line-height: 1.8;">
+                <strong>a. Pure Sciences</strong><br>
+                Biology, Chemistry, Physics, General Science,
+                Mathematics.
+            </p>
+
+            <p style="line-height: 1.8; margin-top: 12px;">
+                <strong>b. Applied Sciences</strong><br>
+                Agriculture, Computer Studies, Home Science.
+            </p>
+
+            <p style="line-height: 1.8; margin-top: 12px;">
+                <strong>c. Technical Studies</strong><br>
+                Electricity, Building &amp; Construction,
+                Metalwork, Power Mechanics, Woodwork.
+            </p>
+
+        </div>
+
+
+        <!-- SOCIAL SCIENCES -->
+
+        <div class="card">
+
+            <h3 style="color: var(--blue); margin-bottom: 15px;">
+                <strong>2. SOCIAL SCIENCES</strong>
+            </h3>
+
+            <p style="line-height: 1.8;">
+                <strong>a. Languages &amp; Literature</strong><br>
+                Literature in English, Fasihi ya Kiswahili,
+                Sign Language, Mandarin Chinese.
+            </p>
+
+            <p style="line-height: 1.8; margin-top: 12px;">
+                <strong>b. Humanities &amp; Business Studies</strong><br>
+                Christian Religious Education (CRE),
+                Business Studies, History and Citizenship,
+                Geography.
+            </p>
+
+        </div>
+
+
+        <!-- ARTS & SPORTS SCIENCE -->
+
+        <div class="card">
+
+            <h3 style="color: var(--blue); margin-bottom: 15px;">
+                <strong>3. ARTS &amp; SPORTS SCIENCE</strong>
+            </h3>
+
+            <p style="line-height: 1.8;">
+                <strong>a. Sports Science</strong>
+            </p>
+
+            <p style="line-height: 1.8; margin-top: 12px;">
+                <strong>b. Arts</strong>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}

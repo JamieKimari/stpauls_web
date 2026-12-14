@@ -76,7 +76,7 @@ def about():
 @app.route("/academics")
 def academics():
     subjects = [
-          ("CBE PATHWAYS", "1.STEM (Pure Sciences,Applied Sciences, Technical Studies). 2.SOCIAL SCIENCES (Languages & Literature, Humanities & Business Studies). 3.ARTS & SPORTS SCIENCE (Sports science, Arts) ."),
+          #("CBE PATHWAYS", "1.STEM (a.Pure Sciences(Biology,Chemistry,Physics,General Science,Mathematics), b.Applied Sciences(Agriculture, Computer Studies, Home Science), c. Technical Studies(Electricity,Building&Construction,Metalwork,Power Mechanics,Woodwork)). 2.SOCIAL SCIENCES (a. Languages & Literature (Literature in English,Fasihi ya Kiswahili,Sign Language,Mandarin Chinese), b) Humanities & Business Studies(Christian Religious Education (CRE),Business Studies,History and Citizenship,Geography)). 3.ARTS & SPORTS SCIENCE (Sports science, Arts) ."),
         ("MATHEMATICS", "Developing logical thinking, problem solving and numerical skills."),
         ("SCIENCES", "Building scientific knowledge through theory and practical learning."),
         ("LANGUAGES", "Developing communication, reading, writing and presentation skills."),
