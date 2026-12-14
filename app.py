@@ -18,6 +18,7 @@ SCHOOL_DETAILS = {
         "where young men are prepared to mould the future."
     ),
     "phone": "0722321513 / 0721118572",
+    "category": "Public_Cluster C3",
     "email": "stpaulsboyz@gmail.com",
     "address": "73-10200, Murang'a",
     "location": "17km from Murang'a town, off Murang'a-Kiriaini Road",
@@ -75,12 +76,14 @@ def about():
 @app.route("/academics")
 def academics():
     subjects = [
+          ("CBE PATHWAYS", "1.STEM (Pure Sciences,Applied Sciences, Technical Studies). 2.SOCIAL SCIENCES (Languages & Literature, Humanities & Business Studies). 3.ARTS & SPORTS SCIENCE (Sports science, Arts) ."),
         ("MATHEMATICS", "Developing logical thinking, problem solving and numerical skills."),
         ("SCIENCES", "Building scientific knowledge through theory and practical learning."),
         ("LANGUAGES", "Developing communication, reading, writing and presentation skills."),
         ("HUMANITIES", "Understanding society, history, geography and responsible citizenship."),
         ("ICT", "Developing digital literacy and modern technology skills."),
         ("TECHNICAL SUBJECTS", "Encouraging practical skills, creativity and innovation."),
+       
     ]
     return render_template("academics.html", active="academics", subjects=subjects)
 
@@ -101,7 +104,7 @@ def admissions():
 def student_life():
     activities = [
         ("SPORTS", "Football, athletics and other sporting activities."),
-        ("CLUBS", "Academic, creative and interest-based student clubs."),
+        ("CLUBS", "Academic, creative and interest-based student clubs which include: President's Award, Scouts, St. John's Ambulance, Journalism, Wildlife, Chinese Club, Science and engeneering, Peace Club."),
         ("LEADERSHIP", "Opportunities for students to develop leadership and responsibility."),
         ("MUSIC & TALENT", "Opportunities to develop creative and performing talents."),
         ("DEBATE", "Developing communication, confidence and critical thinking."),
