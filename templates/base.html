@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,7 +141,14 @@
       font-weight: bold;
       font-size: 0.85rem;
       padding: 15px 14px;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav a i {
+      font-size: 0.82rem;
+      flex-shrink: 0;
     }
 
     nav a:hover,
@@ -332,13 +338,18 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        gap: 5px;
         text-align: center;
-        padding: 12px 3px;
+        padding: 10px 6px;
         font-size: 0.72rem;
         min-height: 42px;
         white-space: normal;
         overflow-wrap: break-word;
         border-radius: 3px;
+      }
+
+      nav a i {
+        font-size: 0.72rem;
       }
 
       main {
@@ -392,6 +403,9 @@
       }
 
       nav a {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
         padding: 10px 9px;
         font-size: 0.75rem;
       }
@@ -443,23 +457,41 @@
 
   <nav>
 
-    <a href="{{ url_for('home') }}" class="{{ 'active' if active == 'home' else '' }}">HOME</a>
+    <a href="{{ url_for('home') }}" class="{{ 'active' if active == 'home' else '' }}">
+      <i class="fa-solid fa-house"></i> HOME
+    </a>
 
-    <a href="{{ url_for('about') }}" class="{{ 'active' if active == 'about' else '' }}">ABOUT</a>
+    <a href="{{ url_for('about') }}" class="{{ 'active' if active == 'about' else '' }}">
+      <i class="fa-solid fa-circle-info"></i> ABOUT
+    </a>
 
-    <a href="{{ url_for('academics') }}" class="{{ 'active' if active == 'academics' else '' }}">ACADEMICS</a>
+    <a href="{{ url_for('academics') }}" class="{{ 'active' if active == 'academics' else '' }}">
+      <i class="fa-solid fa-graduation-cap"></i> ACADEMICS
+    </a>
 
-    <a href="{{ url_for('admissions') }}" class="{{ 'active' if active == 'admissions' else '' }}">ADMISSIONS</a>
+    <a href="{{ url_for('admissions') }}" class="{{ 'active' if active == 'admissions' else '' }}">
+      <i class="fa-solid fa-file-signature"></i> ADMISSIONS
+    </a>
 
-    <a href="{{ url_for('student_life') }}" class="{{ 'active' if active == 'student_life' else '' }}">STUDENT LIFE</a>
+    <a href="{{ url_for('student_life') }}" class="{{ 'active' if active == 'student_life' else '' }}">
+      <i class="fa-solid fa-users"></i> STUDENT LIFE
+    </a>
 
-    <a href="{{ url_for('news') }}" class="{{ 'active' if active == 'news' else '' }}">NEWS &amp; EVENTS</a>
+    <a href="{{ url_for('news') }}" class="{{ 'active' if active == 'news' else '' }}">
+      <i class="fa-solid fa-calendar-days"></i> NEWS &amp; EVENTS
+    </a>
 
-    <a href="{{ url_for('gallery') }}" class="{{ 'active' if active == 'gallery' else '' }}">GALLERY</a>
+    <a href="{{ url_for('gallery') }}" class="{{ 'active' if active == 'gallery' else '' }}">
+      <i class="fa-solid fa-images"></i> GALLERY
+    </a>
 
-    <a href="{{ url_for('contact') }}" class="{{ 'active' if active == 'contact' else '' }}">CONTACT</a>
+    <a href="{{ url_for('contact') }}" class="{{ 'active' if active == 'contact' else '' }}">
+      <i class="fa-solid fa-envelope"></i> CONTACT
+    </a>
 
-    <a href="{{ url_for('school_info') }}" class="{{ 'active' if active == 'school_info' else '' }}">SCHOOL INFO</a>
+    <a href="{{ url_for('school_info') }}" class="{{ 'active' if active == 'school_info' else '' }}">
+      <i class="fa-solid fa-school"></i> SCHOOL INFO
+    </a>
 
   </nav>
 
@@ -500,16 +532,15 @@
 
       </a>
 
-     <!-- TIKTOK -->
-     <a href="https://vm.tiktok.com/ZS9aNaKU2SAdp-JeAPu/"
-   	target="_blank"
-   	rel="noopener noreferrer"
-        aria-label="Visit our TikTok page"
-   	title="TikTok">
+      <!-- TIKTOK -->
+      <a href="https://vm.tiktok.com/ZS9aNaKU2SAdp-JeAPu/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Visit our TikTok page"
+         title="TikTok">
 
-    	<i class="fa-brands fa-tiktok"></i>
+        <i class="fa-brands fa-tiktok"></i>
 
-</a>
       </a>
 
     </div>
